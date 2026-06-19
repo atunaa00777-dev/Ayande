@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>نامه‌ای از آینده</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:tahoma;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(to bottom,#050816,#0f1b3d);
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+/* Stars */
+
+.stars{
+position:absolute;
+width:100%;
+height:100%;
+overflow:hidden;
+}
+
+.star{
+position:absolute;
+background:white;
+border-radius:50%;
+animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+0%,100%{opacity:.2;}
+50%{opacity:1;}
+}
+
+/* Main */
+
+.container{
+position:relative;
+z-index:2;
+text-align:center;
+}
+
+.title{
+font-size:2rem;
+margin-bottom:40px;
+}
+
+.subtitle{
+margin-bottom:30px;
+opacity:.8;
+}
+
+/* Envelope */
+
+.envelope{
+position:relative;
+width:280px;
+height:180px;
+margin:auto;
+cursor:pointer;
+transition:.5s;
+}
+
+.base{
+position:absolute;
+bottom:0;
+width:100%;
+height:100%;
+background:#f6e7c1;
+border-radius:0 0 12px 12px;
+}
+
+.flap{
+position:absolute;
+top:0;
+width:0;
+height:0;
+border-left:140px solid transparent;
+border-right:140px solid transparent;
+border-top:90px solid #e8d3a5;
+transform-origin:top;
+transition:1.2s;
+z-index:4;
+}
+
+.envelope.open .flap{
+transform:rotateX(180deg);
+}
+
+.letter{
+position:absolute;
+left:10%;
+top:20px;
+width:80%;
+height:150px;
+background:white;
+color:#222;
+padding:20px;
+border-radius:8px;
+z-index:2;
+transition:1.5s;
+overflow:auto;
+}
+
+.envelope.open .letter{
+transform:translateY(-230px);
+height:420px;
+}
+
+.letter-content{
+display:none;
+line-height:2.1;
+font-size:18px;
+white-space:pre-line;
+}
+
+.hint{
+margin-top:25px;
+opacity:.8;
+}
+
+.cursor{
+border-left:2px solid white;
+animation:blink .7s infinite;
+}
+
+@keyframes blink{
+50%{
+border-color:transparent;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+<div class="title">
+💌 نامه‌ای از آینده
+</div>
+
+<div class="subtitle">
+این یک نامه از طرف آوا از آینده است...
+</div>
+
+<div class="envelope" id="envelope">
+
+<div class="flap"></div>
+
+<div class="base"></div>
+
+<div class="letter">
+
+<div class="letter-content" id="text"></div>
+
+</div>
+
+</div>
+
+<div class="hint">
+روی پاکت کلیک کن ✨
+</div>
+
+</div>
+
+<script>
+
+/* Stars */
+
+const stars=document.querySelector('.stars');
+
+for(let i=0;i<220;i++){
+
+const star=document.createElement('div');
+
+star.classList.add('star');
+
+let size=Math.random()*3;
+
+star.style.width=size+'px';
+star.style.height=size+'px';
+
+star.style.left=Math.random()*100+'%';
+star.style.top=Math.random()*100+'%';
+
+star.style.animationDelay=Math.random()*4+'s';
+
+stars.appendChild(star);
+}
+
+/* Envelope */
+
+const envelope=document.getElementById('envelope');
+const textDiv=document.getElementById('text');
+
+const message=`
+
+سلام آوا جانم ❤️
+
+از آینده برات پیام میفرستم...
+
+میدونم امروز خسته‌ای،
+شاید ناامید...
+
+اما همون روزایی که ناامید بودی
+و باز هم تلاش کردی
+باعث شد که الان اینجا باشی.
+
+لطفا ادامه بده...
+
+بیمارهات منتظرتن دکتر جان 🩺✨
+
+یک نفر دیگه هم منتظرته 😏
+
+❤️
+`;
+
+envelope.addEventListener("click",()=>{
+
+envelope.classList.add("open");
+
+setTimeout(()=>{
+
+textDiv.style.display="block";
+
+let i=0;
+
+const typing=setInterval(()=>{
+
+textDiv.innerHTML=
+message.substring(0,i)+"<span class='cursor'></span>";
+
+i++;
+
+if(i>message.length){
+
+clearInterval(typing);
+
+}
+
+},50);
+
+},1200);
+
+},{once:true});
+
+</script>
+
+</body>
+</html>
